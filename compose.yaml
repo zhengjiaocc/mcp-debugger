@@ -1,0 +1,28 @@
+services:
+  mcp-debugger:
+    build: .
+    image: mcp-debugger:local
+    restart: unless-stopped
+    init: true
+    ports:
+      - '127.0.0.1:3100:3100'
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3100
+      MCP_PUBLIC_MODE: 'true'
+      PUBLIC_ORIGINS: ${PUBLIC_ORIGINS:?Set PUBLIC_ORIGINS to your HTTPS origin}
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m,noexec,nosuid
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 384m
+    cpus: 1.0
+    pids_limit: 80
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'

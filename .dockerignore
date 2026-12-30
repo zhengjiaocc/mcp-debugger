@@ -1,0 +1,14 @@
+.git
+.github
+node_modules
+dist
+preview
+.tmp
+coverage
+*.log
+*.tsbuildinfo
+.env*
+tests
+scripts
+README.md
+compose.yaml

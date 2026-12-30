@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - run: npm test
+      - name: Build production image
+        run: docker build -t mcp-debugger:ci .
+      - name: Verify remote-only production mode
+        run: >-
+          docker run --rm --read-only --cap-drop ALL
+          --security-opt no-new-privileges:true
+          -e PUBLIC_ORIGINS=https://mcp.example.com
+          -v "$PWD/scripts/image-smoke.mjs:/tmp/image-smoke.mjs:ro"
+          mcp-debugger:ci node /tmp/image-smoke.mjs
