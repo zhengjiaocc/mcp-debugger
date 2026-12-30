@@ -8,9 +8,9 @@
 
 ## 界面预览
 
-![工具调试与请求预览](assets/workbench.png)
-
 ![服务连接界面](assets/connection.png)
+
+![工具调试与请求预览](assets/workbench.png)
 
 ## 快速开始
 
