@@ -27,6 +27,17 @@ class DeploymentTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             deployment.validate(self.config.copy(), 'registry.example.com/tools/mcp-debugger:latest')
 
+    def test_workflow_masks_deployment_details(self):
+        import re
+        root = pathlib.Path(__file__).parents[1]
+        workflow = (root / '.github/workflows/ci.yml').read_text(encoding='utf-8')
+        self.assertEqual(set(re.findall(r'vars\.([A-Z_]+)', workflow)), {'AUTO_DEPLOY'})
+        for name in ['ALIYUN_REGISTRY', 'IMAGE_NAME', 'DEPLOY_HOST', 'DEPLOY_PORT',
+                     'DEPLOY_USER', 'DEPLOY_PATH', 'DEPLOY_CONTAINER', 'DEPLOY_HOST_PORT',
+                     'PUBLIC_ORIGINS', 'DEPLOY_SSH_KEY', 'DEPLOY_KNOWN_HOSTS']:
+            self.assertIn('secrets.' + name, workflow)
+        self.assertIn('::add-mask::', (root / 'scripts/deploy-ssh.sh').read_text(encoding='utf-8'))
+
     def test_failure_restores_previous_container(self):
         previous = {'HostConfig': {'PortBindings': {'3100/tcp': [{'HostIp': '127.0.0.1', 'HostPort': '13100'}]}}}
         calls = []

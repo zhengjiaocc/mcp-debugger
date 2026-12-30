@@ -23,6 +23,7 @@ remote="$DEPLOY_USER@$DEPLOY_HOST"
 script="$DEPLOY_PATH/deploy-$GITHUB_SHA.py"
 image="$REGISTRY/$IMAGE_NAME:$GITHUB_SHA"
 config=$(python3 -c 'import os,json,base64; print(base64.b64encode(json.dumps({"path":os.environ["DEPLOY_PATH"],"container":os.environ["DEPLOY_CONTAINER"],"port":os.environ["DEPLOY_HOST_PORT"],"origins":os.environ["PUBLIC_ORIGINS"]}).encode()).decode())')
+printf '::add-mask::%s\n' "$config"
 
 ssh "${options[@]}" -p "$DEPLOY_PORT" "$remote" "umask 077; mkdir -p '$DEPLOY_PATH'"
 scp "${options[@]}" -P "$DEPLOY_PORT" scripts/deploy.py "$remote:$script"
