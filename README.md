@@ -6,6 +6,12 @@
 - 提供参数表单、工具原始定义、资源与提示词调试、JSON / 树形响应和协议日志。
 - 内置 Playground，支持多服务配置、调用历史及深浅主题。
 
+## 界面预览
+
+![工具调试与请求预览](assets/workbench.png)
+
+![服务连接界面](assets/connection.png)
+
 ## 快速开始
 
 需要 Node.js 22.12+ 或 24+。

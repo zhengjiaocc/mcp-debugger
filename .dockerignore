@@ -3,6 +3,7 @@
 node_modules
 dist
 preview
+assets
 .tmp
 coverage
 *.log
